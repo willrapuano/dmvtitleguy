@@ -4,11 +4,23 @@ import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 import { trackAnalyticsEvent } from "@/lib/client-analytics";
 
+// Quote links point at Pruitt Title's TitleCapture tool: hard-coded pages, calculator
+// fallbacks and CMS post bodies all use the same host, so match the host, not a path.
+function isQuoteToolLink(href: string) {
+  try {
+    const { hostname } = new URL(href, window.location.href);
+    return hostname === "titlecapture.com" || hostname.endsWith(".titlecapture.com");
+  } catch {
+    return false;
+  }
+}
+
 /**
  * Records the lead actions that never reach /api/leads, so GA4 can count them as
  * key events:
  *   click_to_call         a tel: link was tapped
  *   click_to_email        a mailto: link was tapped
+ *   quote_request_click   a link to the Pruitt Title quote tool (*.titlecapture.com) was clicked
  *   title_quote_interact  the visitor clicked into the TitleCapture quote iframe
  *
  * The iframe is cross-origin, so its own submissions are invisible here. Focus
@@ -27,6 +39,8 @@ export function ContactIntentTracker() {
         trackAnalyticsEvent("click_to_call", { link_url: href, link_text: link.textContent?.trim().slice(0, 80) });
       } else if (href.startsWith("mailto:")) {
         trackAnalyticsEvent("click_to_email", { link_url: href.split("?")[0], link_text: link.textContent?.trim().slice(0, 80) });
+      } else if (isQuoteToolLink(href)) {
+        trackAnalyticsEvent("quote_request_click", { link_url: href.split("?")[0], link_text: link.textContent?.trim().slice(0, 80) });
       }
     };
 
