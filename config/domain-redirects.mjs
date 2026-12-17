@@ -73,7 +73,11 @@ export const legacyPathMappings = [
   ["/blog/what-is-lenders-title-insurance", "/blog/lender-title-insurance"],
   ["/blog/homeowners-title-insurance", "/title-insurance"],
   ["/blog/settlement-closing-fee", "/blog/what-is-a-title-settlement-fee"],
-  ["/blog/how-much-does-title-insurance-cost", "/blog/title-insurance-cost-virginia-maryland"],
+  // 2026-12-17 (Will: "consolidate the multi-state hub into the Virginia title-insurance cost post"):
+  // the VA/MD/DC hub and the VA post split the same searches at #39-58; the hub now 301s to the VA post,
+  // and the older how-much duplicate lands there in one hop. MD and DC keep their own cost pages.
+  ["/blog/how-much-does-title-insurance-cost", "/blog/title-insurance-cost-virginia"],
+  ["/blog/title-insurance-cost-virginia-maryland", "/blog/title-insurance-cost-virginia"],
   ["/title-insurance-cost-virginia", "/blog/title-insurance-cost-virginia"],
   ["/closing-costs-maryland-2026", "/blog/closing-costs-maryland-2026"],
   ["/title-and-settlement-services", "/why-choose-us"],

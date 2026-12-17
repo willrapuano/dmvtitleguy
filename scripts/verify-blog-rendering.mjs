@@ -67,7 +67,8 @@ const expectations = new Map([
   // 2026-10-16: the stuffed accordion was unpacked into normal sections.
   ["/blog/closing-costs-maryland-2026", { faq: false, inlineAccordions: 0 }],
   // 2026-10-16: how-much-does-title-insurance-cost now 301s to this hub.
-  ["/blog/title-insurance-cost-virginia-maryland", { faq: true, inlineAccordions: 0 }],
+  // 2026-12-17: the VA/MD/DC hub now 301s to the Virginia cost post, which carries its FAQ.
+  ["/blog/title-insurance-cost-virginia", { faq: true, inlineAccordions: 0 }],
   // 2026-10-16: sections moved out of the accordion; the remaining Q&As render as the FAQ.
   ["/blog/title-companies-in-northern-virginia", { faq: true, inlineAccordions: 0 }],
   ["/blog/1031-exchange-guide-investors", { faq: false, inlineAccordions: 0 }],

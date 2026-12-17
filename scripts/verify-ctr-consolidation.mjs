@@ -61,6 +61,9 @@ const redirectFixtures = {
   "/title-company-vienna-va": "/title-company/vienna-va",
   "/title-company-fairfax-va": "/title-company/fairfax-va",
   "/blog/title-company-vienna-va": "/title-company/vienna-va",
+  // 2026-12-17 (Will): the VA/MD/DC cost hub and its older duplicate merge into the Virginia cost post.
+  "/blog/title-insurance-cost-virginia-maryland": "/blog/title-insurance-cost-virginia",
+  "/blog/how-much-does-title-insurance-cost": "/blog/title-insurance-cost-virginia",
 };
 
 function decodeHtml(value = "") {

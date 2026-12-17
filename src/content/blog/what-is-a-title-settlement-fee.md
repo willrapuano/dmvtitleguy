@@ -76,6 +76,8 @@ Compare the full itemized total, not one headline fee. Ask each provider:
 
 The CFPB recommends using the Loan Estimate to identify services that can be shopped and comparing providers on both cost and service. See its guide to [shopping for title insurance and closing services](https://www.consumerfinance.gov/owning-a-home/close/shop-for-title-insurance-and-other-closing-services/).
 
+For the work behind the fee, from the title search to recording the deed, see [title and settlement services](/blog/title-and-settlement-services).
+
 ## Who Pays the Settlement Fee?
 
 Responsibility depends on the contract, lender requirements, jurisdiction, and services performed for each party. Do not assume a customary allocation controls your transaction. Review the executed contract and itemized settlement figures with the appropriate real estate, lender, settlement, tax, or legal professional.
