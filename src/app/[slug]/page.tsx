@@ -16,6 +16,7 @@ import { Footer } from "@/components/Footer";
 import { LeadCaptureForm } from "@/components/LeadCaptureForm";
 import { LocationSchema, CountySchema } from "@/components/SchemaMarkup";
 import { NavBar } from "@/components/NavBar";
+import { IdentitySchema } from "@/components/IdentitySchema";
 import CityCalculatorPage from "@/components/CityCalculatorPage";
 import { TitleSearchOrderButton } from "@/components/TitleSearchCheckout";
 import {
@@ -1386,6 +1387,7 @@ function CountyPage({ county }: { county: County }) {
 function DynamicMarketingShell({ children }: { children: ReactNode }) {
   return (
     <div className="flex min-h-screen flex-col">
+      <IdentitySchema />
       <NavBar />
       <main id="main-content" tabIndex={-1} className="flex-1 focus:outline-none">{children}</main>
       <Footer />
