@@ -3,7 +3,8 @@ import { readFile } from "node:fs/promises";
 
 const files = {
   layout: "src/app/layout.tsx",
-  marketingLayout: "src/app/(marketing)/layout.tsx",
+  // 2026-12-17: the identity graph moved out of the marketing layout into a shared module.
+  marketingLayout: "src/lib/identity-schema.ts",
   sitemap: "src/app/sitemap.ts",
   robots: "src/app/robots.ts",
   schema: "src/components/SchemaMarkup.tsx",

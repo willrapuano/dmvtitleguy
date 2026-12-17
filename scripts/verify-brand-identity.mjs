@@ -37,7 +37,16 @@ for (const [path, html] of [
 ]) {
   assert.ok(html.includes(disclosure), `${path} is missing the relationship disclosure`);
   assert.ok(!html.includes('"@type":["LocalBusiness","LegalService"]'), `${path} still conflates DMV Title Guy with a local title company`);
-  assert.ok(!html.includes('"@type":"LocalBusiness"'), `${path} contains unsupported LocalBusiness markup`);
+  // 2026-12-17 (Will): Pruitt Title LLC, the company that provides the services, may be a
+  // LocalBusiness; nothing else (DMV Title Guy, city pages) may claim to be one.
+  for (const node of jsonLdNodes(html)) {
+    const types = [].concat(node["@type"] || []);
+    if (types.includes("LocalBusiness")) {
+      assert.equal(node["@id"], "https://pruitt-title.com/#organization", `${path} marks something other than Pruitt Title LLC as a LocalBusiness`);
+      assert.equal(node.aggregateRating, undefined, `${path} carries an unverified rating`);
+      assert.equal(node.review, undefined, `${path} carries unverified reviews`);
+    }
+  }
   assert.ok(!html.includes('"@type":"LegalService"'), `${path} contains unsupported LegalService markup`);
   assert.ok(
     !html.includes('"provider":{"@type":"Organization","@id":"https://pruitt-title.com/#organization"'),
@@ -48,15 +57,32 @@ for (const [path, html] of [
 const homeNodes = jsonLdNodes(homeHtml);
 const website = homeNodes.find((node) => node["@type"] === "WebSite" && node.name === "DMV Title Guy");
 const will = homeNodes.find((node) => node["@type"] === "Person" && node.name === "Will Rapuano");
-const pruitt = homeNodes.find((node) => node["@type"] === "Organization" && node.name === "Pruitt Title LLC");
+const pruitt = homeNodes.find((node) => node["@type"] === "LocalBusiness" && node.name === "Pruitt Title LLC");
 
 assert.ok(website, "homepage is missing the DMV Title Guy WebSite entity");
 assert.equal(website.creator?.["@id"], `${canonicalOrigin}/about-will-rapuano#person`);
 assert.ok(will, "homepage is missing Will Rapuano’s Person entity");
 assert.equal(will.jobTitle, "Marketing and Business Development Officer");
 assert.equal(will.worksFor?.["@id"], "https://pruitt-title.com/#organization");
-assert.ok(pruitt, "homepage is missing the distinct Pruitt Title LLC Organization entity");
+assert.ok(pruitt, "homepage is missing the distinct Pruitt Title LLC LocalBusiness entity");
 assert.equal(pruitt.url, "https://pruitt-title.com/");
+// The address must be the office the Google Business Profile shows (src/lib/brand-identity.ts).
+assert.deepEqual(
+  [pruitt.address?.streetAddress, pruitt.address?.addressLocality, pruitt.address?.addressRegion, pruitt.address?.postalCode],
+  ["1900 Gallows Rd Ste 230", "Vienna", "VA", "22182"],
+  "Pruitt Title LLC address does not match the Business Profile",
+);
+assert.deepEqual(
+  (pruitt.areaServed || []).map((area) => area.name).sort(),
+  ["District of Columbia", "Maryland", "Virginia"],
+  "Pruitt Title LLC areaServed must be exactly VA, MD and DC",
+);
+assert.equal(pruitt.employee?.["@id"], `${canonicalOrigin}/about-will-rapuano#person`);
+// City pages render outside the marketing layout; they must carry the same identity graph.
+assert.ok(
+  jsonLdNodes(locationHtml).some((node) => node["@type"] === "LocalBusiness" && node["@id"] === "https://pruitt-title.com/#organization"),
+  "Arlington page is missing the site-wide identity graph",
+);
 
 const aboutCanonical = aboutHtml.match(/<link rel="canonical" href="([^"]+)"/i)?.[1];
 assert.equal(aboutCanonical, `${canonicalOrigin}/about-will-rapuano`);
