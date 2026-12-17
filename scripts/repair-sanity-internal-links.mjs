@@ -36,7 +36,8 @@ const replacements = new Map([
   ["/blog/what-is-lenders-title-insurance", "/blog/lender-title-insurance"],
   ["/blog/homeowners-title-insurance", "/blog/homeowner-title-insurance"],
   ["/blog/settlement-closing-fee", "/blog/what-is-a-title-settlement-fee"],
-  ["/blog/how-much-does-title-insurance-cost", "/blog/title-insurance-cost-virginia-maryland"],
+  ["/blog/how-much-does-title-insurance-cost", "/blog/title-insurance-cost-virginia"],
+  ["/blog/title-insurance-cost-virginia-maryland", "/blog/title-insurance-cost-virginia"],
 ]);
 
 const replacementPairs = [...replacements].flatMap(([source, destination]) => [

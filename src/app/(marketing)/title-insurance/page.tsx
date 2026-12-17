@@ -24,7 +24,7 @@ const resources = [
 // Guides this hub points to. Several had been crawled but not indexed (2026-10-23 sweep),
 // and the hub absorbed seven basic title-insurance posts in the 10-23 merge.
 const titleInsuranceGuides = [
-  { href: "/blog/title-insurance-cost-virginia-maryland", label: "What title insurance costs in Virginia and Maryland" },
+  { href: "/blog/title-insurance-cost-virginia", label: "What title insurance costs in Virginia" },
   { href: "/blog/enhanced-vs-standard-title-insurance", label: "Enhanced vs. standard owner's title insurance" },
   { href: "/blog/lender-title-insurance", label: "Lender's title insurance: what it is and why your lender requires it" },
   { href: "/blog/how-to-read-a-title-commitment", label: "How to read a title commitment" },

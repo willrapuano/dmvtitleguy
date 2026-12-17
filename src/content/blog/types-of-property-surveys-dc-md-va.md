@@ -169,6 +169,8 @@ A survey and an owner's title insurance policy solve different problems. The sur
 
 A current survey may let the underwriter remove or narrow the survey exception, as described above, but the result depends on the policy, the underwriter, the jurisdiction, and the facts. Never assume a survey automatically creates coverage, or that title insurance removes the need to investigate a physical discrepancy.
 
+A survey is one line among your closing costs. To estimate the rest for your price, use the [Virginia closing cost calculator](/virginia-closing-cost-calculator) or the [Maryland closing cost calculator](/maryland-closing-cost-calculator). For the title insurance premium itself, see what title insurance costs in [Virginia](/blog/title-insurance-cost-virginia), [Maryland](/blog/title-insurance-cost-maryland) and [DC](/blog/title-insurance-cost-dc), and for what the closing team handles from contract to recording, see [title and settlement services](/blog/title-and-settlement-services).
+
 If you are buying, refinancing, developing, or improving property in DC, Maryland, or Virginia, [contact Will](/contact) before ordering. Will can help you sort out the title and closing questions, and when you're ready to close, Will and the Pruitt Title team handle your title and settlement.
 
 ## Frequently asked questions

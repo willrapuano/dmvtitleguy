@@ -225,7 +225,10 @@ export const BLOG_SEO_OVERRIDES: Record<
       "How a title insurance claim works: what's covered, how to file, and what the insurer does next. A plain-English guide for DMV homeowners.",
   },
   "title-and-settlement-services": {
-    title: "Title and Settlement Services: What You Should Expect From Your Closing Team",
+    // 2026-12-17: was 76 characters and truncated in results; ranks 14-23 for
+    // "title and settlement services" and "title insurance and settlement services".
+    title: "Title and Settlement Services: What Your Closing Team Does",
+    h1: "Title and Settlement Services: What You Should Expect From Your Closing Team",
     description:
       "What title and settlement services cover, what your closing team protects you from, and how to choose one in DC, Maryland or Virginia.",
   },
@@ -467,16 +470,15 @@ export const BLOG_SEO_OVERRIDES: Record<
     description:
       "Arlington settlement services guide for residential closings, title work, and escrow. Pruitt Title helps DMV deals close cleanly. Call today.",
   },
+  // 2026-12-17 (Will): the VA/MD/DC hub merged into the Virginia cost post. Both 301 there
+  // (config/domain-redirects.mjs); the canonical keeps them out of the sitemap and blog index.
   "title-insurance-cost-virginia-maryland": {
-    // 2026-10-16: the single answer for "how much is title insurance"; the
-    // how-much-does-title-insurance-cost duplicate now 301s here.
     title: "How Much Is Title Insurance? VA, MD & DC Costs (2026 Guide)",
-    description:
-      "What buyers pay for title insurance in Virginia, Maryland and DC, with real published premiums, simultaneous-issue rates and how to compare quotes.",
+    canonical: "/blog/title-insurance-cost-virginia",
   },
   "how-much-does-title-insurance-cost": {
     title: "How Much Is Title Insurance? VA, MD & DC Costs (2026 Guide)",
-    canonical: "/blog/title-insurance-cost-virginia-maryland",
+    canonical: "/blog/title-insurance-cost-virginia",
   },
   "title-insurance-cost-virginia": {
     // 2026-10-16: targets "title insurance in Virginia", which was landing on
