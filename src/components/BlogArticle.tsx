@@ -29,6 +29,21 @@ const STATIC_VALID_PATHS = new Set([
   "/title-company/fairfax-va",
   "/title-company-springfield-va",
   "/title-company-bethesda-md",
+  // 2026-12-17: CMS-only posts and live routes that local markdown posts link to. PUBLISHED_BLOG_POSTS lists
+  // local posts only, so without these the links rendered as muted text.
+  "/blog/title-insurance-cost-virginia",
+  "/blog/title-insurance-cost-maryland",
+  "/blog/title-insurance-cost-dc",
+  "/blog/title-and-settlement-services",
+  // Live 200 routes that markdown posts already link to but that were missing here.
+  "/closing-costs/dc",
+  "/closing-costs/maryland",
+  "/title-company-alexandria-va",
+  "/title-company-arlington-va",
+  "/title-company-falls-church-va",
+  "/title-company-manassas-va",
+  "/title-company-silver-spring-md",
+  "/title-company-tysons-va",
 ]);
 
 const VALID_INTERNAL_PATHS = new Set([
